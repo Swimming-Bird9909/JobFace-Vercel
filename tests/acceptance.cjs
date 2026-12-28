@@ -15,7 +15,7 @@ async function visit(page, url) {
   }
 }
 (async () => {
-  const browser = await chromium.launch({ headless: true, ...(process.env.JOBFACE_TEST_PROXY ? { proxy: { server: process.env.JOBFACE_TEST_PROXY } } : {}) });
+  const browser = await chromium.launch({ headless: true, ...(process.env.JOBFACE_CHROME ? { executablePath: process.env.JOBFACE_CHROME } : {}), ...(process.env.JOBFACE_TEST_PROXY ? { proxy: { server: process.env.JOBFACE_TEST_PROXY } } : {}) });
   try {
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     await previewTransport(nojs, base);
@@ -116,6 +116,49 @@ async function visit(page, url) {
     }
     console.log('通过：手机两种照片下载、坏图片提示、简历实际下载与转义、可选字段、语言切换、无输入外传、事件参数白名单');
     await mobile.close();
+    // 模拟剪贴板以避免读写用户的内容，检查键盘操作和窄屏文章入口。
+    const guides = await browser.newContext({ acceptDownloads: true });
+    await previewTransport(guides, base);
+    await guides.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => {
+        if (window.denyCopy) throw new Error('权限关闭');
+        window.copiedPrompt = text;
+      }}});
+    });
+    const article = await guides.newPage();
+    article.setDefaultTimeout(8000);
+    for (const width of [1280, 360]) {
+      await article.setViewportSize({width, height: 800});
+      await visit(article, base + '/blog/');
+      if (await article.locator('#analytics-no').isVisible()) await article.locator('#analytics-no').click();
+      assert.equal(await article.locator('main article.tool').count(), 9);
+      assert(await article.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '目录溢出');
+      await article.locator('article a[href="/blog/ai-resume-prompts/"]').click();
+      const buttons = article.locator('.prompt-actions button');
+      await buttons.first().waitFor();
+      assert.equal(await buttons.count(), 3);
+      assert(await article.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '提示词页溢出');
+      for (let j = 0; j < 3; j++) {
+        const b = buttons.nth(j);
+        assert((await b.boundingBox()).height >= 44);
+        await b.focus();
+        await article.keyboard.press('Enter');
+        assert.equal(await article.evaluate(() => window.copiedPrompt), await article.locator('blockquote.prompt').nth(j).innerText());
+        assert(await b.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'));
+      }
+      await article.evaluate(() => {window.denyCopy = true;});
+      await buttons.first().click();
+      assert((await article.locator('.prompt-actions span').first().textContent()).includes('selected'));
+      await article.locator('.search-guide a.primary').click();
+      await article.locator('#resume-name').fill('Sample Student');
+      await article.locator('#resume-contact').fill('sample@example.com');
+      await article.locator('#resume-experience').fill('Class project');
+      const pending = article.waitForEvent('download');
+      await article.locator('#resume-form button[type=submit]').click();
+      assert(fs.readFileSync(await (await pending).path(), 'utf8').includes('Class project'));
+    }
+    await guides.close();
+    console.log('通过：桌面及窄屏指南入口、键盘焦点、复制与拒绝反馈、从文章进入简历工具并下载');
     // 单独测试统计同意边界，所有 Google 请求均拦截，不把测试当成真实统计验收。
     const analytics = await browser.newContext();
     await previewTransport(analytics, base);

@@ -18,6 +18,9 @@ No AI face generation, background replacement, retouching, cloud saving, direct 
 - [resume-templates](https://jobface.wezzik.com/resume-templates/)
 - [blog](https://jobface.wezzik.com/blog/)
 - [Free AI resume prompts](https://jobface.wezzik.com/blog/ai-resume-prompts/): Copyable prompts for ChatGPT, Gemini, and Claude, an evidence-based example, and a free browser-based resume workflow.
+- [First resume with no work experience](https://jobface.wezzik.com/blog/resume-with-no-work-experience/): A student retail example using coursework and volunteering.
+- [Resume bullet point examples](https://jobface.wezzik.com/blog/resume-bullet-point-examples/): Rewrite tasks with or without verifiable numbers.
+- [Save an HTML resume as PDF](https://jobface.wezzik.com/blog/save-resume-as-pdf/): Browser print steps and a troubleshooting checklist.
 - [how-to-choose-a-resume-photo](https://jobface.wezzik.com/blog/how-to-choose-a-resume-photo/)
 - [professional-headshot-vs-resume-photo](https://jobface.wezzik.com/blog/professional-headshot-vs-resume-photo/)
 - [resume-layout-guide](https://jobface.wezzik.com/blog/resume-layout-guide/)

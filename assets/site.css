@@ -34,3 +34,16 @@ dialog{max-height:90dvh;overflow-y:auto}dialog h2{padding-right:25px}.modal-clos
 .site-nav{gap:24px}.site-nav .brand{flex-shrink:0}
 @media(max-width:520px){.site-nav,.article-shell .site-nav{height:auto;min-height:96px;align-items:flex-start;flex-direction:column;justify-content:center;gap:10px;padding:12px 0}.site-nav .footer-links{font-size:14px;gap:16px;margin-top:0}}
 @media(max-width:520px){.form-grid,.card-grid{grid-template-columns:1fr}.nav-actions{gap:8px}.language-select{max-width:110px}.nav-actions .pill-btn{display:none}.template-preview{height:230px}.cv-paper{padding:18px}.hero h1{font-size:42px}.article-shell{padding:0 18px}footer{gap:14px}.footer-links{margin-top:15px}}
+
+/* 提升浅底文字、操作按钮对比度及移动端可点区域 */
+:root{--muted:#575f68;--orange-dark:#a2360e}
+.primary,.brand-mark{background:#bf400e}
+h1 em,.section-kicker{color:#b33c0e}
+.brand,.footer-links a,.text-btn,.pill-btn,.language-select,.breadcrumb a,.nav-links a,.tool-foot a{min-height:44px;display:inline-flex;align-items:center}
+.modal-close{width:44px;height:44px}
+.article-shell main,.card-grid>*,.tool-grid>*{min-width:0;overflow-wrap:anywhere}
+.card-grid .tool h2{margin-top:0;font-size:1.3rem;letter-spacing:-.02em}
+.prompt{margin:1rem 0 0;padding:1rem 1.25rem;border-left:4px solid var(--orange);background:white}
+.prompt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 24px}
+.prompt-actions span{font-size:.9rem;color:var(--muted)}
+@media(max-width:520px){.site-nav .footer-links,.footer-links{gap:4px 14px}.article-shell .primary{max-width:100%}.table-wrap td,.table-wrap th{padding:8px;overflow-wrap:normal}.article-shell main{margin-top:20px}}

@@ -24,7 +24,7 @@
         "name": "Free AI Resume Prompts for ChatGPT, Gemini & Claude",
         "description": "Use free AI resume prompts to match a job description, rewrite bullets from real evidence, and check the result before downloading a simple resume.",
         "inLanguage": "en",
-        "dateModified": "2026-11-18",
+        "dateModified": "2026-12-28",
         "isPartOf": {"@id": "https://jobface.wezzik.com/#website"}
       },
       {
@@ -40,8 +40,8 @@
         "@id": "https://jobface.wezzik.com/blog/ai-resume-prompts/#article",
         "mainEntityOfPage": {"@id": "https://jobface.wezzik.com/blog/ai-resume-prompts/#page"},
         "headline": "Free AI Resume Prompts for ChatGPT, Gemini & Claude",
-        "datePublished": "2026-11-18",
-        "dateModified": "2026-11-18",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
         "author": {"@type": "Organization", "name": "JobFace", "url": "https://jobface.wezzik.com/about/"},
         "publisher": {"@type": "Organization", "name": "JobFace", "url": "https://jobface.wezzik.com/"},
         "inLanguage": "en"
@@ -51,6 +51,7 @@
   </script>
   <script defer src="/assets/analytics-config.js"></script>
   <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/prompts.js"></script>
 </head>
 <body>
   <div class="article-shell">
@@ -66,15 +67,15 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">AI resume prompts</span></nav>
       <article>
         <h1>Free AI Resume Prompts for ChatGPT, Gemini &amp; Claude</h1>
-        <p class="meta">Published <time datetime="2026-11-18">November 18, 2026</time> · <a href="/about/">JobFace</a></p>
+        <p class="meta">Published <time datetime="2026-12-28">December 28, 2026</time> · <a href="/about/">JobFace</a></p>
         <p class="notice"><strong>How do you use AI to tailor a resume?</strong> Share the relevant parts of a job posting and a short, anonymized list of things you actually did. Ask the assistant to match the two, draft bullets only from supported facts, and flag missing evidence. Review the wording yourself, then put your approved text into the free JobFace resume builder.</p>
 
         <h2>1. Match the job description to your experience</h2>
         <p>Start with three to five requirements and notes about what you did. Remove names, addresses, reference details, and confidential employer or customer information before sharing material with an external assistant. You can paste these prompts into ChatGPT, Gemini, or Claude.</p>
-        <blockquote>Compare the job requirements below with my experience notes. For each requirement, return the requirement, the exact note that supports it, and one of these labels: supported, partial, or missing. Ask me a question if a detail would help. Use only the facts in my notes.<br><br>Job requirements: [paste relevant requirements]<br>My experience: [paste anonymized notes]</blockquote>
+        <blockquote class="prompt">Compare the job requirements below with my experience notes. For each requirement, return the requirement, the exact note that supports it, and one of these labels: supported, partial, or missing. Ask me a question if a detail would help. Use only the facts in my notes.<br><br>Job requirements: [paste relevant requirements]<br>My experience: [paste anonymized notes]</blockquote>
 
         <h2>2. Rewrite a resume bullet using verifiable facts</h2>
-        <blockquote>Write one plain-language resume bullet from the supported notes below. Start with an action verb. Keep the level of responsibility accurate. Include a quantity only if it appears in my notes. Then list any wording you left out because the evidence was missing.<br><br>Supported notes: [paste notes]</blockquote>
+        <blockquote class="prompt">Write one plain-language resume bullet from the supported notes below. Start with an action verb. Keep the level of responsibility accurate. Include a quantity only if it appears in my notes. Then list any wording you left out because the evidence was missing.<br><br>Supported notes: [paste notes]</blockquote>
         <h3>Worked example for a customer support role</h3>
         <p><strong>Fictional posting:</strong> Respond to customer inquiries, escalate billing issues, and report satisfaction scores.</p>
         <p><strong>Fictional notes:</strong> Answered 15–20 email inquiries per shift. Sent billing exceptions to a supervisor. No satisfaction scores were recorded for this work.</p>
@@ -82,7 +83,7 @@
         <p><strong>Leave out:</strong> A claimed rise in customer satisfaction, ownership of billing resolutions, or experience with a named help-desk platform unless you can substantiate it.</p>
 
         <h2>3. Check the draft before sending it</h2>
-        <blockquote>Audit the draft against my notes. For each bullet, flag unsupported numbers, tools, titles, qualifications, dates, or implied ownership. Suggest a specific correction using only the notes. Put unresolved claims in a separate list for me to verify.<br><br>Draft: [paste draft]<br>Notes: [paste anonymized notes]</blockquote>
+        <blockquote class="prompt">Audit the draft against my notes. For each bullet, flag unsupported numbers, tools, titles, qualifications, dates, or implied ownership. Suggest a specific correction using only the notes. Put unresolved claims in a separate list for me to verify.<br><br>Draft: [paste draft]<br>Notes: [paste anonymized notes]</blockquote>
         <ul>
           <li>Read each bullet out loud and check that you could explain it in an interview.</li>
           <li>Keep job terms that match your real work. See the <a href="/blog/ats-resume-keywords/">resume keyword checklist</a> for examples.</li>

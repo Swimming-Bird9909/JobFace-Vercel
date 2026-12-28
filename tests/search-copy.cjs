@@ -54,3 +54,5 @@ for (const [, url, lastModified] of sitemap) {
   }
 }
 console.log(`通过：${sitemap.length} 页标题与摘要唯一、分享信息及结构化信息一致、关键词未堆入无效标签。`);
+const discovery = fs.readFileSync('llms.txt', 'utf8');
+for (const [, url] of sitemap) assert(discovery.includes('](' + url + ')'), '辅助说明缺少网址 ' + url);
