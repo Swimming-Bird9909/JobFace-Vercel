@@ -1,4 +1,30 @@
-# JobFace 网站维护说明
+# JobFace
+
+[Open JobFace](https://jobface.wezzik.com/) to build a simple resume or crop a photo for an application. Both tools run in your browser, cost nothing and work without an account. Save the file before closing the tab.
+
+## Turn a project into a resume bullet
+
+If you are applying for your first developer job, start with one change you can explain. Use a pull request, a test or a project notebook to check each detail. Keep private code and customer information out of public examples.
+
+| Question | Example from a fictional student project |
+| --- | --- |
+| What went wrong? | The importer stopped when a CSV row had no email address. |
+| What did you personally change? | I added a missing-field check and displayed the row number. |
+| What can you verify? | A test file with an empty cell on row 4 now produces an error identifying row 4. |
+
+**Resume bullet** — Added CSV validation that flags missing email addresses and identifies the row to correct. Wrote a regression test for empty cells.
+
+Only include the test if you wrote it. If you ran an existing test, say what you verified. For more examples, see [writing bullets without made-up metrics](https://jobface.wezzik.com/blog/resume-bullet-point-examples/). The [resume review prompts](https://jobface.wezzik.com/blog/ai-resume-prompts/) can help you compare a draft with anonymized notes.
+
+## Finish the application
+
+1. Put your project under **Experience or projects** in the [resume builder](https://jobface.wezzik.com/resume-builder/). Download the single-column HTML file.
+2. If the employer accepts PDF, open that file in your browser and [check the print preview and save a PDF](https://jobface.wezzik.com/blog/save-resume-as-pdf/). Reopen it and check the page breaks.
+3. If the application asks for a separate square photo, use the [photo cropper](https://jobface.wezzik.com/resume-photo/) to center-crop an existing image to a 720 × 720 JPG.
+
+---
+
+## 网站维护说明
 
 ## 本阶段的实际功能
 
@@ -8,8 +34,6 @@
 - 四种展示布局仅为示例，不是四种可下载模板。
 
 ## 部署约束
-
-正式域名：https://jobface.wezzik.com/
 
 保留 `vercel.json` 中的 `outputDirectory: "."`。不能恢复把所有路径重写到首页的规则，否则错误网址会返回 200，形成软 404。`404.html` 是错误页面，不纳入站点地图。
 
