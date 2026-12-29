@@ -4,6 +4,8 @@
   "cleanUrls": false,
   "trailingSlash": true,
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "jobface-three.vercel.app" }], "destination": "https://jobface.wezzik.com/", "permanent": true },
+    { "source": "/:path*/", "has": [{ "type": "host", "value": "jobface-three.vercel.app" }], "destination": "https://jobface.wezzik.com/:path*/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "jobface-three.vercel.app" }], "destination": "https://jobface.wezzik.com/:path*", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:section(about|blog|privacy|professional-headshot|resume-builder|resume-photo|resume-templates)/index.html", "destination": "/:section/", "permanent": true },
