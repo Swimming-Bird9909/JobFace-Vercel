@@ -26,6 +26,7 @@ for (const [, url, lastModified] of sitemap) {
     schemas: [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x => JSON.parse(x[1]))
   };
   for (const link of html.matchAll(/href="(\/[^"]*)"/g)) {
+    assert(!new URL(decode(link[1]), url).searchParams.has('tool'), pathname + ' 工具链接不应再产生重复网址');
     const target = new URL(decode(link[1]), url).pathname;
     assert(fs.existsSync(path.join('.', target.endsWith('/') ? target + 'index.html' : target)), pathname + ' 无效链接 ' + target);
   }

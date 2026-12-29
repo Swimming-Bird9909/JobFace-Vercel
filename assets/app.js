@@ -27,11 +27,17 @@
     if (!dialog.open) dialog.showModal();
     window.jobfaceTrack('tool_start', { tool: photo ? 'photo' : 'resume', ...(photo ? { mode: $('photo-mode').value } : {}) });
   }
+  const launches = new Map([
+    ['#crop-square', ['photo', 'avatar']],
+    ['#crop-portrait', ['photo', 'job']],
+    ['#build-resume', ['resume']]
+  ]);
   document.querySelectorAll('[data-launch]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const args = launches.get(link.hash);
+    if (!args) return;
     event.preventDefault();
-    const q = new URL(link.href).searchParams;
-    openTool(q.get('tool'), q.get('mode'));
+    openTool(...args);
   }));
   $('close-dialog').onclick = () => dialog.close();
   dialog.addEventListener('close', resetPhoto);
@@ -97,6 +103,13 @@
     window.jobfaceTrack('resume_download', { tool: 'resume' });
     $('resume-status').textContent = tr('saved', 'Download started. Open the HTML file in your browser; use Print → Save as PDF if needed.');
   });
+  function launchFromHash() {
+    const args = launches.get(location.hash);
+    if (args) openTool(...args);
+  }
+  window.addEventListener('hashchange', launchFromHash);
+  // 旧书签及站外链接继续使用原有参数，站内链接统一用页内定位。
   const q = new URLSearchParams(location.search);
-  if (['photo', 'resume'].includes(q.get('tool'))) openTool(q.get('tool'), q.get('mode'));
+  if (launches.has(location.hash)) launchFromHash();
+  else if (['photo', 'resume'].includes(q.get('tool'))) openTool(q.get('tool'), q.get('mode'));
 })();

@@ -129,6 +129,30 @@ async function visit(page, url) {
     article.setDefaultTimeout(8000);
     for (const width of [1280, 360]) {
       await article.setViewportSize({width, height: 800});
+      for (const [url, mode, size, trim] of [['/resume-photo/', 'avatar', '720 × 720', '350 px'], ['/professional-headshot/', 'job', '1080 × 1350', '440 px']]) {
+        await visit(article, base + url);
+        if (await article.locator('#analytics-no').isVisible()) await article.locator('#analytics-no').click();
+        const check = article.locator('#crop-check button');
+        assert((await check.boundingBox()).height >= 44);
+        await article.locator('#crop-check input').last().focus();
+        await article.keyboard.press('Tab');
+        assert(await check.evaluate(el => document.activeElement === el));
+        assert(await check.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'));
+        await article.keyboard.press('Enter');
+        const result = article.locator('#crop-check output');
+        const estimate = await result.innerText();
+        assert(estimate.includes(size) && estimate.includes(trim), estimate);
+        assert(await article.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await article.locator('#crop-check input').first().fill('100000');
+        await check.click();
+        assert((await result.innerText()).includes('60 megapixel'));
+        await article.locator('a.primary').first().click();
+        await article.locator('#tool-dialog[open]').waitFor();
+        assert.equal(await article.locator('#photo-mode').inputValue(), mode);
+      }
+      await visit(article, base + '/?tool=photo&mode=job');
+      await article.locator('#tool-dialog[open]').waitFor();
+      assert.equal(await article.locator('#photo-mode').inputValue(), 'job');
       await visit(article, base + '/blog/');
       if (await article.locator('#analytics-no').isVisible()) await article.locator('#analytics-no').click();
       assert.equal(await article.locator('main article.tool').count(), 9);

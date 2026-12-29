@@ -23,6 +23,13 @@ const paths = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/
   }
   for (const p of paths) {
     const r = get(p); assert.equal(r.status, 200, p);
+    assert(!r.body.includes('href="/?tool='), p + ' 仍在使用旧参数');
+    if (['/', '/resume-photo/', '/blog/ats-resume-keywords/'].includes(p)) {
+      const alias = get(p + 'index.html?from=check');
+      assert.equal(alias.status, 308, p + ' 重复地址');
+      const location = new URL(alias.head.match(/^location:\s*(.+)$/im)[1].trim(), base);
+      assert.equal(location.href, base + p + '?from=check');
+    }
     if (!process.env.JOBFACE_PREVIEW_AUTH) assert(!/x-robots-tag:.*noindex/i.test(r.head), p);
     const local = fs.readFileSync(p === '/' ? 'index.html' : p.slice(1) + 'index.html', 'utf8');
     if (p === '/' || p === '/blog/') {
