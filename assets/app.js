@@ -2,9 +2,12 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const dialog = $('tool-dialog');
+  const photoForm = $('photo-form');
+  const resumeForm = $('resume-form');
   const tr = (key, fallback) => window.jobfaceText?.(key) || fallback;
   let output = '', generation = 0;
   function resetPhoto() {
+    if (!photoForm) return;
     generation++;
     if (output) URL.revokeObjectURL(output);
     output = '';
@@ -16,14 +19,19 @@
   }
   function openTool(tool, mode = 'avatar') {
     const photo = tool === 'photo';
+    if (!(photo ? photoForm : resumeForm)) return;
     resetPhoto();
-    $('photo-form').reset();
-    $('photo-mode').value = mode === 'job' ? 'job' : 'avatar';
-    $('photo-form').hidden = !photo;
-    $('resume-form').hidden = photo;
+    if (photoForm) {
+      photoForm.reset();
+      $('photo-mode').value = mode === 'job' ? 'job' : 'avatar';
+      photoForm.hidden = !photo;
+    }
+    if (resumeForm) {
+      resumeForm.hidden = photo;
+      $('resume-status').textContent = '';
+    }
     $('dialog-title').textContent = photo ? tr('photoTitle', 'Photo cropper') : tr('resumeTitle', 'Basic resume builder');
     $('dialog-description').textContent = photo ? tr('photoDescription', 'Crop your own photo. No face generation or background replacement.') : tr('resumeDescription', 'Your text stays in this browser. No account is needed.');
-    $('resume-status').textContent = '';
     if (!dialog.open) dialog.showModal();
     window.jobfaceTrack('tool_start', { tool: photo ? 'photo' : 'resume', ...(photo ? { mode: $('photo-mode').value } : {}) });
   }
@@ -40,11 +48,18 @@
     openTool(...args);
   }));
   $('close-dialog').onclick = () => dialog.close();
-  dialog.addEventListener('close', resetPhoto);
+  dialog.addEventListener('close', () => {
+    resetPhoto();
+    if (launches.has(location.hash)) {
+      const opener = [...document.querySelectorAll('[data-launch]')].find(a => a.hash === location.hash);
+      history.replaceState(history.state, '', location.pathname + location.search);
+      opener?.focus();
+    }
+  });
   dialog.addEventListener('click', e => { if (e.target === dialog && (e.clientX < dialog.getBoundingClientRect().left || e.clientX > dialog.getBoundingClientRect().right || e.clientY < dialog.getBoundingClientRect().top || e.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
-  $('photo-file').addEventListener('change', resetPhoto);
-  $('photo-mode').addEventListener('change', resetPhoto);
-  $('photo-form').addEventListener('submit', async event => {
+  $('photo-file')?.addEventListener('change', resetPhoto);
+  $('photo-mode')?.addEventListener('change', resetPhoto);
+  photoForm?.addEventListener('submit', async event => {
     event.preventDefault();
     resetPhoto();
     const current = generation;
@@ -85,12 +100,12 @@
       if (current === generation) $('process-photo').disabled = false;
     }
   });
-  $('photo-download').addEventListener('click', e => {
+  $('photo-download')?.addEventListener('click', e => {
     if (!output) { e.preventDefault(); return; }
     window.jobfaceTrack('photo_download', { tool: 'photo', mode: $('photo-mode').value });
   });
   const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  $('resume-form').addEventListener('submit', event => {
+  resumeForm?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.target);
     const value = key => escape(data.get(key)?.trim() || '');

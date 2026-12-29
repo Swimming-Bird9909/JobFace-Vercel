@@ -1,5 +1,6 @@
 // 检查关键词优化后各页信息一致，不以词频推测排名。
 const fs = require('node:fs');
+require('node:child_process').execFileSync(process.execPath, [require.resolve('../scripts/sync-tools.cjs'), '--check']);
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');

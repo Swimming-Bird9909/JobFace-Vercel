@@ -55,3 +55,22 @@ h1 em,.section-kicker{color:#b33c0e}
 #crop-check button{min-height:46px;background:#ac390c;color:white}
 #crop-check button:hover{background:#842b09}
 #crop-check output:not(:empty){display:block;color:#172131;margin-top:16px;line-height:1.55}
+
+/* 关键词对照区域支持键盘和窄屏操作。 */
+#keyword-check{scroll-margin-top:20px}
+.keyword-panel{background:white;border:1px solid #c8d0d9;border-radius:16px;padding:clamp(16px,4vw,28px);line-height:1.5}
+.keyword-panel label{display:block;font-weight:700;margin:18px 0 6px}
+.keyword-panel textarea{border-color:#657282;min-height:80px}
+.keyword-panel button{min-height:46px}
+.keyword-panel .keyword-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.keyword-panel .keyword-example{padding:0;color:#973308;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.keyword-panel .keyword-example:disabled{color:#586270;cursor:default;text-decoration:none}
+.keyword-panel [role=status]:not(:empty){padding:14px;background:var(--cream);border-radius:8px;margin-top:20px}
+.keyword-panel [role=status]:focus-visible{outline:3px solid var(--blue)}
+.keyword-panel ul{list-style:none;padding:0;margin:0}
+.keyword-panel li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px minmax(0,1fr);padding:8px 0}
+.keyword-panel strong{color:#293955}
+#tool-dialog .field{font-size:16px;min-height:46px;border-color:#687381}
+#tool-dialog .primary{min-height:46px}
+#tool-dialog .modal-close{background:#f2f2f0;color:#17191c;z-index:1}
+@media(max-width:520px){.keyword-actions button{width:100%}#tool-dialog .modal{padding:18px}}

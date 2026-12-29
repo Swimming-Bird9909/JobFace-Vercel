@@ -3,6 +3,8 @@
 > Free browser-based photo cropping and a basic resume builder. Canonical website: https://jobface.wezzik.com/
 
 ## Current capabilities
+- Compare up to 20 job description phrases with a resume excerpt locally. Exact matches ignore case and extra whitespace. The checker does not predict hiring decisions or identify synonyms.
+- Estimate the area trimmed by a square or portrait crop before choosing a photo.
 - Center-crop an existing JPG, PNG or WebP into a 720 × 720 or 1080 × 1350 JPG. File limit: 20 MB; decoded image limit: 60 megapixels.
 - Build one text-only, single-column HTML resume. PDF is available through the browser's print function, not a direct export.
 - Process photo and resume inputs locally in the browser. No account or paid plan.
