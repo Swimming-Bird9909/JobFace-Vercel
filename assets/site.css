@@ -74,3 +74,8 @@ h1 em,.section-kicker{color:#b33c0e}
 #tool-dialog .primary{min-height:46px}
 #tool-dialog .modal-close{background:#f2f2f0;color:#17191c;z-index:1}
 @media(max-width:520px){.keyword-actions button{width:100%}#tool-dialog .modal{padding:18px}}
+
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1764cb;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:where(main,section,h2,form,[tabindex="-1"]):target{scroll-margin-top:6rem}
+@media(max-width:600px){input:not([type=checkbox],[type=radio],[type=range]),select,textarea{font-size:16px}button:not([hidden]):not([role=switch]),summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
