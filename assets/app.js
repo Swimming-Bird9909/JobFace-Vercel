@@ -46,10 +46,25 @@
     if (!args) return;
     event.preventDefault();
     openTool(...args);
+    // 只带入写作提示，用户已填写的内容保持原样。
+    const question = link.closest('.role-example')?.querySelector('.draft-question');
+    if (question && resumeForm) {
+      const field = resumeForm.elements.namedItem(link.dataset.draft);
+      if (!field) return;
+      const help = document.createElement('p');
+      help.id = 'draft-help-text';
+      help.textContent = question.textContent;
+      field.closest('label').before(help);
+      field.setAttribute('aria-describedby', help.id);
+      field.focus();
+      field.scrollIntoView({ block: 'center' });
+    }
   }));
   $('close-dialog').onclick = () => dialog.close();
   dialog.addEventListener('close', () => {
     resetPhoto();
+    $('draft-help-text')?.remove();
+    resumeForm?.querySelectorAll('[aria-describedby="draft-help-text"]').forEach(field => field.removeAttribute('aria-describedby'));
     if (launches.has(location.hash)) {
       const opener = [...document.querySelectorAll('[data-launch]')].find(a => a.hash === location.hash);
       history.replaceState(history.state, '', location.pathname + location.search);

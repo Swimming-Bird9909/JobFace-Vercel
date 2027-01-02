@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const template = /<dialog id="tool-dialog"[\s\S]*?<\/dialog>/;
 const home = fs.readFileSync('index.html', 'utf8').match(template)[0];
-for (const [folder, omit] of [['resume-photo','resume'],['professional-headshot','resume'],['resume-builder','photo']]) {
+for (const [folder, omit] of [['resume-photo','resume'],['professional-headshot','resume'],['resume-builder','photo'],
+  ['blog/how-to-write-a-resume-summary','photo'], ['blog/resume-bullet-point-examples','photo']]) {
   const file = folder + '/index.html';
   const html = fs.readFileSync(file, 'utf8');
   const dialog = home.replace(new RegExp('<form id="' + omit + '-form"[^]*?</form>'), '');
